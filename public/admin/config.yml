@@ -1,0 +1,42 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME
+  branch: main
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    folder: "src/content/pages"
+    create: true
+    format: "frontmatter"
+    extension: "mdx"
+    fields:
+      - { name: "title", label: "Title" }
+      - { name: "description", label: "Description", required: false }
+      - { name: "body", label: "Body", widget: "markdown" }
+
+  - name: "posts"
+    label: "Posts"
+    folder: "src/content/posts"
+    create: true
+    format: "frontmatter"
+    extension: "mdx"
+    fields:
+      - { name: "title", label: "Title" }
+      - { name: "date", label: "Date", widget: "datetime" }
+      - { name: "summary", label: "Summary", required: false }
+      - { name: "body", label: "Body", widget: "markdown" }
+
+  - name: "projects"
+    label: "Projects"
+    folder: "src/content/projects"
+    create: true
+    format: "frontmatter"
+    extension: "mdx"
+    fields:
+      - { name: "title", label: "Title" }
+      - { name: "summary", label: "Summary" }
+      - { name: "url", label: "External URL", required: false }
+      - { name: "body", label: "Body", widget: "markdown" }

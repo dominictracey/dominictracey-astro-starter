@@ -1,0 +1,2 @@
+/* This file is linked in BaseLayout to keep Tailwind CSS bundled. */
+@import '../src/styles/global.css';

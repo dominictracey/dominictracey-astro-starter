@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('posts')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<Base title="Posts — dominictracey.com">
+  <section class="mx-auto max-w-3xl px-4 py-16">
+    <h1 class="text-3xl font-bold mb-6">Posts</h1>
+    <ul class="space-y-4">
+      {posts.map(p => (
+        <li>
+          <a href={`/posts/${p.slug}/`} class="underline">{p.data.title}</a>
+          <span class="ml-2 text-sm opacity-70">{new Date(p.data.date).toLocaleDateString()}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

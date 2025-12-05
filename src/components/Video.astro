@@ -1,0 +1,9 @@
+---
+const { src, poster, title='Video' } = Astro.props;
+---
+<div class="my-6 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
+  <video controls poster={poster} class="w-full h-auto">
+    <source src={src} type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+</div>
