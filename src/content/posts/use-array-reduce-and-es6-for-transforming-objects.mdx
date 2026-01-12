@@ -1,0 +1,91 @@
+---
+title: How to use reduce to transform objects
+date: 2017-06-08
+dateTitle: "First published on Medium:"
+summary: A practical walkthrough of Array.prototype.reduce for reshaping API data into the formats your components need.
+hero: https://cdn-images-1.medium.com/max/1024/1*4r3a0F4QpDJ97WGAeyidZA.jpeg
+---
+All too often we face tasks that involve creation of one javascript object from another. A vendor's API returns JSON in one format that doesn't line up with our data shape. A presentational component requires we provide data in a particular format. Business requirements around the data model evolve. A redux-thunk reducer normalizes the api data into its store. Assuming we have everything we need on hand to derive the new data, Array.prototype.reduce() provides a handy and concise syntax for effecting the transformation.
+
+### Background Basics
+
+The [documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce) describes reduce as:
+
+> The **reduce()** method applies a function against an accumulator and each element in the array (from left to right) to reduce it to a single value.
+
+Also included are some rather pedestrian examples, but for those new to the language, it is important to understand the mechanics.
+
+```js
+var sum = [0, 1, 2, 3].reduce(function (acc, val) {
+  return acc + val;
+}, 0);
+// sum is 6
+```
+
+For the array, in this case the literal [0, 1, 2, 3], we invoke reduce with two parameters: a function and an initial value. The function takes two parameters, the "accumulator" that retains the value that will be returned at the end of the call and the "value" of the array element being called. This function is called once per element of the array.
+
+In this case, everything is a number and we obviously end up with a number: we *reduce* an array of numbers down to a single number.
+
+### Reducing Objects
+
+There is no requirement that we only use arrays of numbers, let's look at a simple case of processing an array of objects from the documentation:
+
+```js
+// friends - an array of objects
+// where object field "books" - list of favorite books
+var friends = [
+  {
+    name: 'Anna',
+    books: ['Bible', 'Harry Potter'],
+    age: 21
+  },
+  {
+    name: 'Bob',
+    books: ['War and peace', 'Romeo and Juliet'],
+    age: 26
+  },
+  {
+    name: 'Alice',
+    books: ['The Lord of the Rings', 'The Shining'],
+    age: 18
+  }
+];
+
+// allbooks - list which will contain all friends' books +
+// additional list contained in initialValue
+var allbooks = friends.reduce(function (prev, curr) {
+  return [...prev, ...curr.books];
+}, ['Alphabet']);
+
+// allbooks = [
+//   'Alphabet', 'Bible', 'Harry Potter', 'War and peace',
+//   'Romeo and Juliet', 'The Lord of the Rings',
+//   'The Shining'
+// ]
+```
+
+Here, we iterate over an array of objects and our accumulator is an array of strings. We use our reduction to pluck the books out of each object to include in our result.
+
+Note that we provide an initial value for the array, pre-populated with 'Alphabet'.
+
+In this case we *reduce* the input array of people objects and their literary holdings into an output array of books. But our accumulator doesn't have to be an array.
+
+### Transformation
+
+Let's say we get an array of objects back from an api and we want to generate an object which can easily be displayed in various components. Our api gives us objects looking something like:
+
+```js
+{
+  id: 345672987,
+  name: 'Fred',
+  active: true
+}
+```
+
+And we want to transform this array into an object with:
+
+1. a list of the ids returned,
+2. an array of just the active people,
+3. a count of the inactive people returned.
+
+Here is a JSBin so you can play around with it more: [https://jsbin.com/herini/embed](https://jsbin.com/herini/embed)

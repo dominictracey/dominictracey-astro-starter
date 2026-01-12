@@ -1,8 +1,16 @@
 ---
-const { heading = 'Hello, I\'m Dominic', sub = 'Physician, educator, and climber. I build modern, fast sites.', ctaHref = '/projects', ctaText = 'See Projects' } = Astro.props;
+import ImageSparkRing from '../components/ImageSparkRing.jsx';
+
+const photo = 'https://res.cloudinary.com/dominictracey/image/upload/w_1000,ar_1:1,c_fill,g_auto,e_art:hokusai/v1767575540/IMG_0548_j8kz4y.jpg';
+const jitter = [3, 9, 6, 8, 12, 5, 10, 7, 11, 6];
+
+const { heading = 'Dominic Tracey: Entertaining Resilience', sub = 'Welcome to the digital outpost of Dominic Tracey, based in Portland, Maine. In an age of shifting platforms and tech debt, this site is an exercise in digital resilience: a commitment to maintaining an internet presence without cost or reliance on volatile social media services. This entire presence was conceived and coded by AI (ChatGPT/Codex) in late 2025, exploring the rapidly changing landscape of automation and digital creation. My professional journey spans from the demanding life of a commercial fisherman in my early twenties to scaling tech companies as an entrepreneur. Now a married father of two, I share my history in rugby, the dynamics of Argentine tango, my long-standing obsession with rock climbing, and the philosophy of building things that last.', ctaHref = '/projects', ctaText = 'See Projects' } = Astro.props;
 ---
 <section class="mx-auto max-w-5xl px-4 py-20">
-  <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">{heading}</h1>
+  <h1 class="text-3xl md:text-5xl font-extrabold tracking-wide">{heading}</h1>
+  <section class="flex justify-center py-8">
+  <ImageSparkRing client:visible src={photo} data={jitter} ringColor="#facc15" size={220} />
+</section>
   <p class="mt-4 text-lg md:text-xl text-slate-600 dark:text-slate-300">{sub}</p>
   <div class="mt-8">
     <a href={ctaHref} class="inline-block rounded-2xl px-6 py-3 border border-slate-300 dark:border-slate-700 hover:-translate-y-0.5 transition">{ctaText}</a>

@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/BaseLayout.astro';
+import DateBadge from '../components/DateBadge.jsx';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('posts')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+const orderValue = (entry) => entry.data.order ?? Number.POSITIVE_INFINITY;
+const posts = (await getCollection('posts')).sort((a, b) =>
+  orderValue(a) - orderValue(b) || b.data.date.valueOf() - a.data.date.valueOf()
+);
 ---
 <Base title="Posts — dominictracey.com">
   <section class="mx-auto max-w-3xl px-4 py-16">
@@ -10,7 +14,7 @@ const posts = (await getCollection('posts')).sort((a,b)=>b.data.date.valueOf()-a
       {posts.map(p => (
         <li>
           <a href={`/posts/${p.slug}/`} class="underline">{p.data.title}</a>
-          <span class="ml-2 text-sm opacity-70">{new Date(p.data.date).toLocaleDateString()}</span>
+          <DateBadge className="ml-2 align-middle" date={p.data.date} title={p.data.dateTitle} />
         </li>
       ))}
     </ul>

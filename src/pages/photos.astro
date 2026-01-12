@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.jsx';
+import { galleryCollections } from '../lib/gallery';
+import Sparkline from '../components/Sparkline.jsx';
+
+const sample = [3, 5, 4, 7, 9, 6, 8, 12, 10, 11];
+const cloudName = import.meta.env.PUBLIC_CLOUDINARY_CLOUD_NAME;
+---
+<Base title="Photos — dominictracey.com" description="Photo galleries served from Cloudinary.">
+  <section class="mx-auto max-w-5xl px-4 py-16 space-y-6">
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold">Photos</h1>
+      <p class="text-base opacity-80">
+        Four collections pulled straight from Cloudinary folders. Thumbnails are optimized; click any image to open a lightbox with the full-resolution version.
+      </p>
+      <Sparkline client:visible data={sample} stroke="#ef4444" />
+    </header>
+    {cloudName ? (
+      <Gallery client:load cloudName={cloudName} collections={galleryCollections} />
+    ) : (
+      <p class="rounded-lg border border-amber-400/60 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/60 dark:bg-amber-950/40 dark:text-amber-100">
+        Set <code>PUBLIC_CLOUDINARY_CLOUD_NAME</code> in your environment (e.g. <code>.env</code>) and restart the dev server to load the galleries.
+      </p>
+    )}
+    <p class="text-sm opacity-80 pt-6">
+      Looking for videos? Visit the <a href="/videos" class="font-semibold text-indigo-600 dark:text-indigo-400 underline">Videos</a> page.
+    </p>
+  </section>
+</Base>

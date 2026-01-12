@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import Videos from '../components/Videos.jsx';
+import { getCollection } from 'astro:content';
+
+const orderValue = (entry) => entry.data.order ?? Number.POSITIVE_INFINITY;
+const videos = (await getCollection('videos')).sort((a, b) =>
+  orderValue(a) - orderValue(b)
+);
+---
+<Base title="Videos — dominictracey.com" description="Video moments with thumbnails that open an embedded player.">
+  <section class="mx-auto max-w-5xl px-4 py-16 space-y-6">
+    <header class="space-y-2">
+      <h1 class="text-3xl font-bold">Videos</h1>
+      <p class="text-base opacity-80">
+        Climbing, travel, and family clips with thumbnails that open an embedded player.
+      </p>
+    </header>
+    <Videos client:load videos={videos} />
+  </section>
+</Base>

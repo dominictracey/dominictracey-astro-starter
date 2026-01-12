@@ -26,6 +26,10 @@ npm run preview
 - Add images to `public/uploads` and reference with `/uploads/...`.
 - Optional CMS at `/admin` uses Decap (GitHub backend). Edit `public/admin/config.yml` and set `repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME`. You will need a GitHub OAuth App / token per Decap docs.
 
+### Photos gallery
+- Set `PUBLIC_CLOUDINARY_CLOUD_NAME` in your environment (or `.env`) and ensure Cloudinary has `image/list` access enabled.
+- Update folder names in `src/lib/gallery.ts` to match your four Cloudinary folders/tags.
+
 ## Tests
 - Unit: `npm test`
 - E2E: `npm run test:e2e` (requires a local preview server)

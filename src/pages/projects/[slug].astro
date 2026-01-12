@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import DateBadge from '../../components/DateBadge.jsx';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map(project => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+const cloudName = import.meta.env.PUBLIC_CLOUDINARY_CLOUD_NAME;
+const hero = project.data.hero;
+const heroSrc = hero
+  ? hero.startsWith('http')
+    ? hero
+    : cloudName
+      ? `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_1600/${hero}`
+      : hero
+  : null;
+---
+<Base title={`${project.data.title} — dominictracey.com`} description={project.data.summary}>
+  <article class="mx-auto max-w-3xl px-4 py-12 prose dark:prose-invert">
+    {heroSrc && (
+      <figure class="-mx-4 mb-6">
+        <img src={heroSrc} alt={project.data.title} class="w-full rounded-xl shadow" loading="lazy" />
+      </figure>
+    )}
+    <header class="mb-6 not-prose space-y-2">
+      <DateBadge date={project.data.date} title={project.data.dateTitle} />
+      <h1 class="text-3xl font-bold">{project.data.title}</h1>
+      {project.data.summary && <p class="text-base opacity-80">{project.data.summary}</p>}
+      {project.data.url && (
+        <p class="text-sm">
+          <a href={project.data.url} class="underline" rel="noreferrer" target="_blank">
+            {project.data.url}
+          </a>
+        </p>
+      )}
+    </header>
+    <Content />
+  </article>
+</Base>
